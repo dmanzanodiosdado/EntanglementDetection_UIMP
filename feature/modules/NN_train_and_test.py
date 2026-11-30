@@ -510,14 +510,14 @@ verb=0, snitch_every=1, weightsFilePath=None, n_features=None):
     #Normalize results and compute std's
     loss_history = loss_history/reached_this_epoch  #The data for each epoch is normalized according to how many times such epoch was reached.
     loss_history_squared = loss_history_squared/reached_this_epoch
-    std = np.sqrt((loss_history_squared-np.power(loss_history,2))/reached_this_epoch)
+    std = np.sqrt(np.maximum(loss_history_squared-np.power(loss_history,2), 0)/reached_this_epoch)
     #The sample std of a random variable which is, per definition, the average over multiple independent realizations of the same elementary random variable
     #is the std of such elementary random variable divided by the square root of the number of independent realizations, in this case, howManyTimes. (*ref)
 
     if use_validation_data == True:
         val_loss_history = val_loss_history/reached_this_epoch
         val_loss_history_squared = val_loss_history_squared/reached_this_epoch
-        val_loss_std = np.sqrt((val_loss_history_squared-np.power(val_loss_history,2))/reached_this_epoch)
+        val_loss_std = np.sqrt(np.maximum(val_loss_history_squared-np.power(val_loss_history,2), 0)/reached_this_epoch)
 
     #Tests are always performed regardless early stopping, therefore they should be normalized to HowManyTimes.
     test_results = test_results/howManyTimes

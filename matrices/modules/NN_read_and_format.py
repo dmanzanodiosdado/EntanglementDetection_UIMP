@@ -129,9 +129,9 @@ def split_array_train_test(array_to_split, fraction):
     - fraction: (real scalar) Real number in [0,1].
     
     The function splits the array along the 0-th axis (i.e. the 'frontier' of separation is parallel to a row) so 
-    that a fraction fraction of rows stays in the bigger array (1-fraction if fraction <0.5), and a fraction 
-    (1-fraction) stays in the smaller array. The function returns both arrays in that order, i.e. the bigger one 
-    and the smaller one.'''
+    that the first returned array holds a fraction 'fraction' of the rows (the training set) and the second one 
+    the remaining rows (the test set). Both arrays contain at least one row.
+    (Before 2026-11-30 a fraction below 0.5 was replaced by 1-fraction, so the training set was always the bigger one.)'''
     
     if type(fraction)!=type(0.0) or type(array_to_split)!=type(np.array([])):
         print('split_array(), Err1')
@@ -143,9 +143,8 @@ def split_array_train_test(array_to_split, fraction):
         print('split_array(), Err3')
         return -1
 
-    if fraction <0.5:
-        fraction = 1.0-fraction
-    N = int(np.ceil(np.shape(array_to_split)[0]*fraction))
+    n_rows = np.shape(array_to_split)[0]
+    N = min(max(int(round(n_rows*fraction)), 1), n_rows-1)
     split_arrays = np.split(array_to_split, (N,), 0)
     return split_arrays[0], split_arrays[1]
     
