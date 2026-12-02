@@ -6,7 +6,7 @@ from physical_tests import negativity, purity
 
 
 
-def random_int(min, max, rng): #Numero random en un intervalo
+def random_int(min, max, rng): #Random integer in an interval
     '''This function takes:
     - min (resp. max): (integer) Minimum inclusive (maximum exclusive) integer value that can be returned by 
     this function.
@@ -95,7 +95,7 @@ def prepend_whatever_distribution(filepath, mean, std, name):
 
     NOTE: It is essential that filepath is not already opened.
     
-    WARNING: This funcion is highly inefficient. However, it can be used for not so big files.'''
+    WARNING: This function is highly inefficient. However, it can be used for not so big files.'''
 
     file = open(filepath, 'r+')
     content = file.read()

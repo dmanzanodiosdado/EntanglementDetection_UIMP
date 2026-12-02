@@ -97,7 +97,7 @@ def multiple_test(model, x_test, y_test, tolerance):
         print('multiple_test(), Err3')
         return -1
 
-    predictions_array = model.predict(x_test)
+    predictions_array = model.predict(x_test, verbose=0)
     result = np.empty((np.shape(y_test)[0],))
     for i in range(np.shape(y_test)[0]):
         result[i] = elementary_test(y_test[i,0],predictions_array[i,0],tolerance)
